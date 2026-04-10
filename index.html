@@ -1,0 +1,303 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loco Pal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link href="./output.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        apricot: '#FFCFAA',
+                        'loco-orange': '#F28C33',
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Quicksand', sans-serif; scroll-behavior: smooth; }
+        
+        /* Decorative Rings from Figma */
+        .ring-deco {
+            position: absolute;
+            border-radius: 9999px;
+            border: 40px solid rgba(242, 140, 51, 0.15);
+            pointer-events: none;
+        }
+
+        /* Glassmorphism for Navbar */
+        .nav-glass {
+            backdrop-filter: blur(12px);
+        }
+
+        .view-fade { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+
+</head>
+<body class="font-[Quicksand] text-stone-800 bg-gradient-to-r from-apricot to-orange-100">
+<header class="bg-orange-100/35">
+    <div class="fixed top-0 w-full z-50 nav-glass flex justify-between items-center border border-orange-300 px-20 py-5">
+        <div>
+            <img class="w-20" src="/assets/logo locopal.svg" alt="Loco Pal Logo">
+        </div>
+        
+        <nav class="border border-orange-400 nav-glass px-10 py-4 rounded-full">
+            <ol class="text-orange-400 flex gap-8 text-xl items-center font-bold">
+                <li><a href="#view-features" class="hover:text-loco-orange transition">Features</a></li>
+                <li><a href="#view-tutorial" class="hover:text-loco-orange transition">How it works</a></li>
+                <li><a href="#view-contact" class="hover:text-loco-orange transition">Contact us</a></li>
+                <li><a href="#view-app" class="hover:text-loco-orange transition">Mobile app</a></li>
+            </ol>
+        </nav>
+
+        <a href="#signup" class="bg-orange-400 rounded-xl text-white px-8 py-2.5 font-bold shadow-[0_4px_0_rgb(200,100,20)] hover:translate-y-0.5 hover:shadow-none transition-all active:scale-95">
+            Start free →
+        </a>
+    </div>
+</header>
+ <main class="pt-20">
+        <section id="view-hero" class=" min-h-screen flex items-center px-12">
+           <div class="absolute w-[400px] h-[400px] left-0 top-80 border-8 border-orange-300 rounded-full blur-sm"></div>
+           <div class="absolute w-[400px] h-[400px] right-20 top-100 border-8 border-orange-500 rounded-full blur-sm opacity-50"></div>
+           <div class="absolute w-[400px] h-[400px] bottom-full  border-8 border-orange-500 rounded-full blur-sm opacity-50"></div>
+            <div class="container mx-auto grid lg:grid-cols-2 gap-80 items-center relative z-10">
+                <div class="space-y-8">
+                    <h1 class="text-7xl font-bold text-stone-900 leading-[1.1]">
+                        Focus feels <br> 
+                        <span class="text-loco-orange">lighter</span> together.
+                    </h1>
+                    <p class="text-xl text-stone-700 max-w-lg font-semibold leading-relaxed">
+                        Stop your lonely grind sessions. Loco Pal connects you with a global community to help you stay on track, crush your tasks, and build productivity together.
+                    </p>
+                    <div class="flex gap-4">
+                        <button class="bg-loco-orange text-white px-10 py-5 rounded-2xl font-bold text-lg shadow-xl hover:scale-105 transition">Start a focus session</button>
+                        <button onclick="showView('tutorial')" class="bg-white px-10 py-5 rounded-2xl font-bold text-lg border border-orange-200 shadow-sm flex items-center gap-2">See how it works →</button>
+                    </div>
+                </div>
+                
+                <img class="scale-75" src="/assets/phone mockup.png" alt="phone app mockup">
+            </div>
+        </section>
+        <section id="view-features" class="py-32 px-12 bg-white/20 relative">
+        <div class="container mx-auto mb-20">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold text-stone-900">Choose your <span class="text-loco-orange">Focus Bubble</span></h2>
+            </div>
+            
+            <div class="mb-20 grid md:grid-cols-3 gap-12">
+                <div class="bg-[#D1C4E9] p-12 rounded-[3rem] shadow-xl hover:-translate-y-3 transition-all duration-500 text-stone-800 relative group border-4 border-white/50">
+                    <span class="bg-white/40 p-3 rounded-2xl text-3xl mb-6 inline-block">🧘</span>
+                    <h3 class="text-4xl font-bold mb-4">Self<br>bubble</h3>
+                    <p class="text-lg opacity-80 mb-8 font-medium">Deep focus for solo missions.</p>
+                    <div class="w-12 h-12 bg-white/50 rounded-2xl flex items-center justify-center group-hover:bg-white transition-colors">→</div>
+                </div>
+
+                <div class="bg-[#F8BBD0] p-12 rounded-[3rem] shadow-xl hover:-translate-y-3 transition-all duration-500 text-stone-800 relative group border-4 border-white/50">
+                    <span class="bg-white/40 p-3 rounded-2xl text-3xl mb-6 inline-block">🔒</span>
+                    <h3 class="text-4xl font-bold mb-4">Private<br>bubble</h3>
+                    <p class="text-lg opacity-80 mb-8 font-medium">Study with your inner circle.</p>
+                    <div class="w-12 h-12 bg-white/50 rounded-2xl flex items-center justify-center group-hover:bg-white transition-colors">→</div>
+                </div>
+
+                <div class="bg-[#C8E6C9] p-12 rounded-[3rem] shadow-xl hover:-translate-y-3 transition-all duration-500 text-stone-800 relative group border-4 border-white/50">
+                    <span class="bg-white/40 p-3 rounded-2xl text-3xl mb-6 inline-block">🌍</span>
+                    <h3 class="text-4xl font-bold mb-4">Public<br>bubble</h3>
+                    <p class="text-lg opacity-80 mb-8 font-medium">Join the global library.</p>
+                    <div class="w-12 h-12 bg-white/50 rounded-2xl flex items-center justify-center group-hover:bg-white transition-colors">→</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- explainn -->
+        
+        <div class="relative order-2 lg:order-1 mb-20">
+            <div class="bg-white/70 backdrop-blur-xl border-4 border-white p-8 rounded-[3rem] shadow-2xl text-center space-y-6">
+                <div class="inline-block bg-orange-100 text-loco-orange px-4 py-1 rounded-full font-bold text-sm">
+                    Focusing Session
+                </div>
+                <div class="text-8xl font-bold text-stone-900 tracking-tighter">
+                    25:00
+                </div>
+                <div class="flex justify-center gap-4">
+                    <div class="w-3 h-3 bg-loco-orange rounded-full"></div>
+                    <div class="w-3 h-3 bg-stone-200 rounded-full"></div>
+                    <div class="w-3 h-3 bg-stone-200 rounded-full"></div>
+                    <div class="w-3 h-3 bg-stone-200 rounded-full"></div>
+                </div>
+                <p class="text-stone-500 font-medium italic">"Deep work in progress..."</p>
+            </div>
+            <div class="absolute -top-6 -right-6 bg-white p-3 rounded-2xl shadow-lg flex items-center gap-2">
+                <div class="w-6 h-6 bg-emerald-400 rounded-full"></div>
+                <span class="text-xs font-bold">Miftah joined!</span>
+            </div>
+        </div>
+
+        <div class="space-y-8 order-1 lg:order-2">
+            <div>
+                <h2 class="text-5xl font-bold text-stone-900 mb-6">Master your time with <span class="text-loco-orange">Pomodoro</span></h2>
+                <p class="text-lg text-stone-600 font-medium leading-relaxed">
+                    Inside every bubble room, we use the technique created by <strong>Francesco Cirillo</strong>. It’s a simple rhythm that trains your brain to focus.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <div class="flex items-start gap-5">
+                    <div class="bg-loco-orange text-white w-10 h-10 rounded-full flex items-center justify-center font-bold shrink-0">1</div>
+                    <div>
+                        <h4 class="font-bold text-xl">The 25-Minute Sprint</h4>
+                        <p class="text-stone-500">Pure, distraction-free work. Just you and your task.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-5">
+                    <div class="bg-apricot text-orange-900 w-10 h-10 rounded-full flex items-center justify-center font-bold shrink-0">2</div>
+                    <div>
+                        <h4 class="font-bold text-xl">The 5-Minute Refill</h4>
+                        <p class="text-stone-500">Stretch, hydrate, or cheer for your pals in the room.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-5">
+                    <div class="bg-stone-800 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold shrink-0">3</div>
+                    <div>
+                        <h4 class="font-bold text-xl">Repeat & Win</h4>
+                        <p class="text-stone-500">After 4 cycles, take a longer 20-minute break.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="mt-20">
+            <h1 class="mt-20 font-bold text-5xl text-stone-900 text-center">Meet pals all across the world</h1>
+            <img class="scale-75" src="/assets/Group 269 (2).svg" alt="locopal avatar">
+        </div>
+
+        <section class="py-24 px-12">
+    <div class="container mx-auto">
+        <div class="max-w-3xl mb-16">
+            <h2 class="text-5xl font-bold text-stone-900 mb-6">More than just a <span class="text-loco-orange">clock.</span></h2>
+            <p class="text-xl text-stone-600 font-medium">Customize your focus flow and stay connected with your study pals.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="p-8 rounded-[2.5rem] bg-orange-50 border-2 border-orange-100 space-y-4">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-2xl shadow-sm">⚙️</div>
+                <h4 class="text-2xl font-bold">Customizable Sets</h4>
+                <p class="text-stone-600 font-medium">Not a fan of 25 minutes? Adjust your focus and break intervals to fit your personal rhythm.</p>
+            </div>
+
+            <div class="p-8 rounded-[2.5rem] bg-stone-900 text-white space-y-4 relative overflow-hidden">
+                <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl">📣</div>
+                <h4 class="text-2xl font-bold">Cheer Board</h4>
+                <p class="opacity-70 font-medium">Send high-fives, applause, or "Keep going!" sounds to everyone in the room to boost morale.</p>
+                <div class="flex gap-2 mt-4">
+                    <span class="px-3 py-1 bg-white/20 rounded-full text-xs">👏 Claps</span>
+                    <span class="px-3 py-1 bg-white/20 rounded-full text-xs">🎉 Party</span>
+                </div>
+            </div>
+
+            <div class="p-8 rounded-[2.5rem] bg-apricot/30 border-2 border-orange-200 space-y-4">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-2xl shadow-sm">💬</div>
+                <h4 class="text-2xl font-bold">In-Room Chat</h4>
+                <p class="text-stone-600 font-medium">The chat unlocks only during breaks. No distractions during work, all the fun during rest!</p>
+            </div>
+
+            <div class="p-8 rounded-[2.5rem] bg-white border-4 border-stone-100 space-y-4 lg:col-span-2">
+                <div class="flex items-center gap-6">
+                    <div class="w-14 h-14 bg-stone-100 rounded-2xl flex items-center justify-center text-2xl">📋</div>
+                    <div>
+                        <h4 class="text-2xl font-bold">Tasks Organizer</h4>
+                        <p class="text-stone-600 font-medium">List your goals before the timer starts. Check them off as you go!</p>
+                    </div>
+                </div>
+                <div class="mt-4 space-y-2 opacity-60">
+                    <div class="flex items-center gap-3 bg-stone-50 p-3 rounded-xl">
+                        <div class="w-5 h-5 border-2 border-stone-300 rounded"></div>
+                        <span class="text-sm font-bold">Slicing Landing Page...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 rounded-[2.5rem] bg-emerald-50 border-2 border-emerald-100 space-y-4">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-2xl shadow-sm">🔥</div>
+                <h4 class="text-2xl font-bold text-emerald-900">Study Streaks</h4>
+                <p class="text-emerald-700/80 font-medium">Climb the leaderboard by maintaining your daily streak and earn "Loco Badges."</p>
+            </div>
+
+            </div>
+        </div>
+        </section>
+    </section>   
+</main>
+
+<footer class="bg-stone-900 text-stone-400 py-20 px-12 rounded-t-[4rem]">
+    <div class="container mx-auto">
+        <div class="grid lg:grid-cols-4 gap-12 mb-16">
+            
+            <div class="lg:col-span-2 space-y-6">
+                <div class="flex items-center gap-3">
+                    <img src="/assets/logo locopal.svg" class="h-10 brightness-0 invert" alt="Loco Pal Logo">
+                    <span class="text-white text-2xl font-bold tracking-tighter">LOCO PAL</span>
+                </div>
+                <p class="max-w-sm text-lg leading-relaxed">
+                    Building a global library where focus feels lighter. Join thousands of students and professionals crushing their goals together.
+                </p>
+                
+                <div class="flex gap-5">
+                    <a href="#" class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-loco-orange hover:text-white transition-all">
+                        <span class="text-xl">#</span> </a>
+                    <a href="#" class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-loco-orange hover:text-white transition-all">
+                        <span class="text-xl">#</span>
+                    </a>
+                    <a href="#" class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-loco-orange hover:text-white transition-all">
+                        <span class="text-xl">#</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h5 class="text-white font-bold text-lg">Product</h5>
+                <ul class="space-y-4 font-medium">
+                    <li><a href="#view-features" class="hover:text-apricot transition">Features</a></li>
+                    <li><a href="#view-tutorial" class="hover:text-apricot transition">How it works</a></li>
+                    <li><a href="#" class="hover:text-apricot transition">Leaderboards</a></li>
+                    <li><a href="#" class="hover:text-apricot transition">Mobile App</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-6">
+                <h5 class="text-white font-bold text-lg">Help</h5>
+                <ul class="space-y-4 font-medium">
+                    <li><a href="#" class="hover:text-apricot transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-apricot transition">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-apricot transition">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <p>© 2026 Loco Pal Team. Made for soon-to-be productive pals.</p>
+            <div class="flex gap-8">
+                <span class="flex items-center gap-2">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    System Operational
+                </span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+</body>
+</html>
